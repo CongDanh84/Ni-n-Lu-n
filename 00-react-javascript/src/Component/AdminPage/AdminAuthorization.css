@@ -1,0 +1,136 @@
+/* AdminApprovalPage.css */
+
+.approval-wrapper {
+    background: #F5EDE3;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.approval-title {
+    color: #3D2314;
+    font-weight: 700;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: #FDF6EE;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: #3D2314;
+}
+
+/* Tabs */
+.tab-btn {
+    border-radius: 20px;
+    border: 1px solid #D4956A;
+    font-size: 0.875rem;
+    padding: 4px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background: #6B3A2A;
+    color: #fff;
+}
+
+.tab-btn:not(.active) {
+    background: #FDF6EE;
+    color: #6B3A2A;
+}
+
+/* User Card */
+.user-card {
+    background: #FDF6EE;
+    border: 1px solid #D4956A;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #6B3A2A;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-fullname {
+    color: #3D2314;
+    font-weight: 600;
+}
+
+.user-username {
+    color: #A0522D;
+    font-size: 0.85rem;
+}
+
+.user-email {
+    color: #6B3A2A;
+    font-size: 0.875rem;
+}
+
+/* Action Buttons */
+.btn-approve {
+    background: #6B3A2A;
+    color: #fff;
+    border: none;
+    flex: 1;
+}
+
+.btn-approve:hover {
+    background: #3D2314;
+    color: #fff;
+}
+
+.btn-reject {
+    background: #FDF6EE;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    flex: 1;
+}
+
+.btn-reject:hover {
+    background: #fdecea;
+    color: #e74c3c;
+}
+
+/* Badge */
+.badge-approved {
+    background: #27ae60;
+    font-size: 12px;
+}
+
+.badge-rejected {
+    background: #e74c3c;
+    font-size: 12px;
+}
+
+/* Empty / Loading */
+.approval-empty {
+    color: #A0522D;
+    text-align: center;
+    padding: 48px 0;
+}
+
+.approval-loading {
+    color: #6B3A2A;
+    text-align: center;
+    padding: 48px 0;
+}
