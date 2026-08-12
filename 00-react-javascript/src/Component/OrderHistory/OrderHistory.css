@@ -1,0 +1,150 @@
+.order-history {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.order-history h2 {
+  color: #3D2314;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.empty {
+  text-align: center;
+  color: #A0522D;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+.loading {
+  text-align: center;
+  color: #A0522D;
+  padding: 2rem;
+}
+
+/* Card */
+.order-card {
+  background: #FDF6EE;
+  border: 1px solid #D4956A;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+}
+
+.order-card:hover {
+  box-shadow: 0 4px 12px rgba(107, 58, 42, 0.12);
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.order-id {
+  font-weight: 700;
+  color: #3D2314;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.order-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  background: #F5EDE3;
+}
+
+/* Items */
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #5a3a2a;
+}
+
+.order-items li span {
+  font-weight: 600;
+  color: #E8834A;
+}
+
+.order-note {
+  font-size: 0.85rem;
+  color: #A0522D;
+  background: #fff;
+  border-left: 3px solid #E8834A;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.75rem;
+}
+
+/* Footer */
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e8d5c0;
+}
+
+.order-total {
+  font-weight: 700;
+  color: #3D2314;
+  font-size: 1rem;
+}
+
+.btn-cancel {
+  background: none;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.qr-section {
+  text-align: center;
+  padding: 16px 0;
+  border-top: 1px dashed #D4956A;
+  border-bottom: 1px dashed #D4956A;
+  margin: 12px 0;
+}
+
+.qr-section p {
+  color: #6B3A2A;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.qr-section img {
+  border-radius: 8px;
+  border: 2px solid #D4956A;
+}
+
+.qr-amount {
+  margin-top: 8px !important;
+  font-weight: 700;
+  color: #3D2314;
+  font-size: 1.1rem;
+}

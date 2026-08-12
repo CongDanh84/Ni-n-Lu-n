@@ -21,19 +21,31 @@ const verifyToken = (req, res, next) => {
     }
 }
 
-const verifyAdmin = (req, res, next) => {
-    if(req.user.role !== 'admin'){
-        return  res.status(403).json(
-            {
-                EC: 403,
+const verifyRole = (roles) => {
+    return (req, res, next) => {
+        if(!roles.includes(req.user.role)){
+            return res.status(403).json({
+                EC: -1,
                 EM: "Không có quyền truy cập"
-            }
-           
-        )
+            })
+        }
+        next();
     }
-    next();
 }
 
+// const verifyAdmin = (req, res, next) => {
+//     if(req.user.role !== 'admin'){
+//         return  res.status(403).json(
+//             {
+//                 EC: 403,
+//                 EM: "Không có quyền truy cập"
+//             }
+           
+//         )
+//     }
+//     next();
+// }
+
 module.exports = {
-    verifyToken,verifyAdmin
+    verifyToken,verifyRole
 }

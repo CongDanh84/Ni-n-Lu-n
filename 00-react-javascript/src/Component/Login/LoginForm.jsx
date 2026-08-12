@@ -41,9 +41,9 @@ const LoginForm = () => {
             if(res && res.data.EC===0){
                 localStorage.setItem("access_token", res.data.access_token);
                 const role = res.data.user.role
-                if(role==='admin') navigate('/admin/approval')
-                else if (role === 'staff') navigate('/staff/dashboard')
-                else navigate('/')
+                if(role==='admin') navigate('/admin/menu')
+                else if (role === 'staff') navigate('/staff/menu')
+                else navigate('/menu')
             }   else if (res && res.data.EC === 1) {
                     setError("Tài khoản không tồn tại.")
                 } else if (res && res.data.EC === 2) {

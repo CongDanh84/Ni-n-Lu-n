@@ -32,6 +32,7 @@ const handleStatus = async (req, res) => {
 const handleGetUsers = async (req, res) => {
     try {
         const status = req.query.status || 'all';
+        console.log(status)
         const data = await getUsersByStatus(status);
         return res.status(200).json(data);
     } catch (error) {
@@ -45,7 +46,7 @@ const handleApproveUser = async (req, res) => {
         const {id} = req.params;
         const data = await approveUser(id);
         if(data.EC ===0){
-            io.to(id).emit('account_approved', {
+            io.to(`user_${id}`).emit('account_approved', {
                 userID: id,
                 message: "Tài khoản của bạn đã được phê duyệt"
             })
@@ -62,7 +63,7 @@ const handleRejectUser = async (req, res) => {
         const {id} = req.params;
         const data = await rejectUser(id);
         if(data.EC === 0){
-            io.to(id).emit('account_rejected',{
+            io.to(`user_${id}`).emit('account_rejected',{
                 userID: id,
                 message: "Tài khoản của bạn đã bị từ chối"
             })
@@ -73,6 +74,7 @@ const handleRejectUser = async (req, res) => {
 
     }
 }
+
 
 
 module.exports = {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import  socket  from '../../util/socket.js'
+// import axios from "../../util/axios.customize.js"
 import { jwtDecode } from "jwt-decode"
-import axios from "../../util/axios.customize.js"
 import { toast } from "react-toastify" // nếu có, không thì dùng alert tạm
+import {handleUserStatus, handleUserAll, handleApproveUser, handleRejectUser} from "../../util/api.js"
 
 const AdminApprovalPage = () => {
     const [users, setUsers] = useState([])
@@ -14,7 +15,9 @@ const AdminApprovalPage = () => {
     const fetchUsers = async (status) => {
         setLoading(true)
         try {
-            const res = await axios.get(`/v1/api/admin/users?status=${status}`)
+            // const res = await axios.get(`/v1/api/admin/users?status=${status}`)
+            const res = await handleUserStatus(status)
+
             if (res.data.EC === 0) {
                 setUsers(res.data.data)
             }
@@ -27,7 +30,8 @@ const AdminApprovalPage = () => {
     // Fetch stats (gọi all rồi đếm)
     const fetchStats = async () => {
         try {
-            const res = await axios.get('/v1/api/admin/users?status=all')
+            // const res = await axios.get('/v1/api/admin/users?status=all')
+            const res = await handleUserAll();
             if (res.data.EC === 0) {
                 const all = res.data.data
                 setStats({
@@ -69,7 +73,8 @@ const AdminApprovalPage = () => {
 
     const handleApprove = async (id) => {
         try {
-            const res = await axios.patch(`/v1/api/admin/users/${id}/approve`)
+            // const res = await axios.patch(`/v1/api/admin/users/${id}/approve`)
+            const res = await handleApproveUser(id);
             if (res.data.EC === 0) {
                 fetchUsers(activeTab)
                 fetchStats()
@@ -81,7 +86,8 @@ const AdminApprovalPage = () => {
 
     const handleReject = async (id) => {
         try {
-            const res = await axios.patch(`/v1/api/admin/users/${id}/reject`)
+            // const res = await axios.patch(`/v1/api/admin/users/${id}/reject`)
+             const res = await handleRejectUser(id);
             if (res.data.EC === 0) {
                 fetchUsers(activeTab)
                 fetchStats()

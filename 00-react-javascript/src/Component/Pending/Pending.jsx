@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-// import { checkStatus } from "../../util/api"
 import "./Pending.css"
 import socket from '../../util/socket.js'
-// import { jwtDecode } from "jwt-decode"
 const PendingPage = () => {
     const [approved, setApproved] = useState(false)
     const [rejected, setRejected] = useState(false)
@@ -11,46 +9,41 @@ const PendingPage = () => {
     const navigate = useNavigate()
 
     useEffect(() => {
-        const userID = localStorage.getItem('pending_user_id')
-        // const token = localStorage.getItem("access_token")
-        
-        // if (!token) {
-        //     navigate('/login')
-        //     return
-        // }
-        // const decoded = jwtDecode(token)
-       
-        if(!userID){
-            navigate('/login')
-            return
-        }
-      socket.connect(); 
+    const userId = localStorage.getItem('pending_user_id')
+    if (!userId) {
+        navigate('/login')
+        return
+    }
 
-      socket.on('connect', () => {
-        console.log('connected, socket id:', socket.id)
-        socket.emit('join_room', userID)
-      })
-        console.log('socket id:', socket.id)
-        console.log('emitting join_room with:', userID)
+    const joinRoom = () => {
+        socket.emit('join_room', { userId })
+    }
 
-        socket.on('account_approved', () => {
-            setApproved(true);
+    if (socket.connected) {
+        console.log('✅ Socket already connected, joining room')
+        joinRoom()
+    } else {
+        socket.connect()
+        socket.on('connect', ()=>{
+            console.log('✅ Socket connected, joining room', userId)
+            joinRoom();
         })
+    }
 
-        socket.on('account_rejected', () => {
-            setRejected(true)
-        })
+    socket.on('account_approved', (data) => {
+    console.log('🎉 Received account_approved:', data)
+    setApproved(true)
+    })
+    socket.on('account_rejected', () => setRejected(true))
 
-
-
-        return () => {
-            socket.off('connect')
-            socket.off('account_approved');
-            socket.off('account_rejected')
-            socket.disconnect();
-            localStorage.removeItem("pending_user_id")
-        } 
-    }, [])
+    return () => {
+        socket.off('connect', joinRoom)
+        socket.off('account_approved')
+        socket.off('account_rejected')
+        socket.disconnect()
+        localStorage.removeItem("pending_user_id")
+    }
+}, [])
 
     // Đếm ngược 3 giây rồi tự navigate khi approved
     useEffect(() => {
@@ -67,7 +60,7 @@ const PendingPage = () => {
         }, 1000)
 
         return () => clearInterval(timer)
-    }, [approved, rejected])
+    }, [approved, rejected, navigate])
 
     // ===== UI KHI ĐÃ ĐƯỢC DUYỆT =====
     if (approved) {
@@ -178,7 +171,7 @@ const PendingPage = () => {
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
-                    Trang này tự động cập nhật mỗi 10 giây. Bạn sẽ được thông báo ngay khi tài khoản được duyệt.
+                    Bạn sẽ được thông báo ngay khi tài khoản được duyệt.
                 </div>
 
                 <div className="pending-actions">

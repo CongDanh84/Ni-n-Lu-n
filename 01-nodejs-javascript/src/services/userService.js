@@ -119,6 +119,7 @@ const getUsersByStatus = async (status) => {
         const users = await User.find(query).select('-password').sort({createdAt: -1});
         return {
             EC: 0,
+            query: query,
             data: users
         }   
     } catch (error) {
@@ -172,8 +173,6 @@ const rejectUser = async (id) => {
         return { EC: -1, EM: "Lỗi server" }
     }
 }
-
-
 
 
 

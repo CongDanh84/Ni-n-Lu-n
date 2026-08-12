@@ -1,0 +1,51 @@
+.revenue-page {
+  padding: 24px;
+  background: #F5EDE3;
+}
+
+.revenue-summary {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.revenue-card {
+  background: #FDF6EE;
+  border: 1px solid #D4956A;
+  border-radius: 12px;
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.revenue-card .label {
+  color: #6B3A2A;
+  font-size: 0.9rem;
+}
+
+.revenue-card .value {
+  color: #3D2314;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.revenue-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.revenue-filter button {
+  padding: 6px 16px;
+  border: 1px solid #D4956A;
+  background: #FDF6EE;
+  color: #6B3A2A;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.revenue-filter button.active {
+  background: #6B3A2A;
+  color: white;
+}
